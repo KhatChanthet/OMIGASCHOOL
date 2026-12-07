@@ -123,6 +123,10 @@
                     <label class="block text-[11px] font-bold text-amber-900 mb-1">បញ្ចូលឈ្មោះថ្នាក់ (Customise)</label>
                     <input type="text" id="qs-class-custom" placeholder="ឧ. 7E ឬ 12-Special" class="w-full px-3.5 py-1.5 text-xs border border-amber-300 rounded-full bg-white outline-none">
                 </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">សិស្សមកពីសាលា</label>
+                    <input type="text" id="qs-from-school" placeholder="ឧ. វិទ្យាល័យ ព្រះស៊ីសុវត្ថិ" class="w-full px-4 py-2 text-sm border border-slate-300 rounded-full outline-none focus:ring-2 focus:ring-primary-500">
+                </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeQuickStudentModal()" class="px-4 py-2 rounded-full border border-slate-300 text-xs font-bold text-slate-600">បោះបង់</button>
                     <button type="submit" class="px-5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
@@ -134,7 +138,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- FORM 1: LOGIN PAGE (ATTRACTIVE COLOR PALETTE)                         -->
+    <!-- FORM 1: LOGIN PAGE                                                    -->
     <!-- ===================================================================== -->
     <section id="form-1" class="app-form min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-sky-950 via-blue-900 to-indigo-950 relative overflow-hidden">
         <div class="absolute -top-28 -left-28 w-96 h-96 bg-cyan-400/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -414,12 +418,11 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- FORM 3: FEATURE WORKSPACE (COMPACT ROUNDED TOP BARS)                  -->
+    <!-- FORM 3: FEATURE WORKSPACE                                             -->
     <!-- ===================================================================== -->
     <section id="form-3" class="app-form hidden min-h-screen flex-col">
         <header class="bg-navy text-white shadow-md sticky top-0 z-30 no-print">
             <div class="max-w-[1680px] mx-auto px-3 py-2 space-y-1.5">
-                <!-- Row 1: Compact Top Bar -->
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="showForm(2)" class="px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] flex items-center gap-1.5 shadow transition">
@@ -445,7 +448,6 @@
                     </div>
                 </div>
 
-                <!-- Row 2: Compact Pill Action Toolbar -->
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1.5 border-t border-white/10 text-[11px]">
                     <label class="px-2.5 py-1 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer flex items-center gap-1 whitespace-nowrap transition">
                         <i class="fas fa-file-excel"></i>
@@ -484,12 +486,10 @@
                     </button>
                 </div>
 
-                <!-- Row 3: Compact Pill Grade Dropdown Bar -->
                 <div id="grade-dropdown-bar" class="flex items-center gap-1 overflow-x-auto no-scrollbar pt-1.5 border-t border-white/10"></div>
             </div>
         </header>
 
-        <!-- Compact Pill Menu Navigation Tabs -->
         <nav class="bg-white/95 backdrop-blur-xs border-b border-slate-200 sticky top-[102px] sm:top-[96px] z-20 no-print">
             <div class="max-w-[1680px] mx-auto px-3">
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1.5" id="menu-tabs-bar">
@@ -530,7 +530,7 @@
 
             <!-- MENU 1: បញ្ជីឈ្មោះសិស្ស -->
             <div id="menu-1" class="menu-section space-y-5">
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 no-print">
+                <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3 no-print">
                     <div class="model-card p-3.5 flex items-center justify-between">
                         <div>
                             <p class="text-[11px] font-semibold text-slate-500">សិស្សសរុប</p>
@@ -559,9 +559,17 @@
                         </div>
                         <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-base"><i class="fas fa-hand-holding-usd"></i></div>
                     </div>
+                    <div class="model-card p-3.5 flex items-center justify-between col-span-2 sm:col-span-1">
+                        <div>
+                            <p class="text-[11px] font-semibold text-slate-500">ប្រាក់ពិន័យសរុប</p>
+                            <h3 id="m1-stat-fine" class="text-lg font-extrabold text-rose-600 mt-0.5">0 ៛</h3>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center text-base"><i class="fas fa-exclamation-circle"></i></div>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- FORM: បញ្ចូលព័ត៌មានសិស្ស និងតម្លៃសិក្សា -->
                     <div class="lg:col-span-4 model-card p-5 h-fit no-print">
                         <h2 class="text-base font-bold text-navy mb-3.5 pb-2.5 border-b border-slate-100 flex items-center gap-2">
                             <i class="fas fa-user-graduate text-primary-600"></i>
@@ -593,13 +601,66 @@
                                 <input type="text" id="s-class-custom" placeholder="ឧ. 7E, 10-Special, 12-Science..." class="w-full px-3.5 py-1.5 text-sm border border-amber-300 rounded-full bg-white outline-none">
                             </div>
 
+                            <!-- សិស្សមកពីសាលា -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">
+                                    <i class="fas fa-school text-indigo-600 mr-1"></i> សិស្សមកពីសាលា
+                                </label>
+                                <input type="text" id="s-from-school" placeholder="ឧ. វិទ្យាល័យ ព្រះស៊ីសុវត្ថិ ឬ អនុវិទ្យាល័យ..." class="w-full px-3.5 py-2 border border-slate-300 rounded-full focus:ring-2 focus:ring-primary-500 outline-none text-sm">
+                            </div>
+
+                            <!-- ឈ្មោះអាណាព្យាបាល & លេខទូរសព្ទ -->
+                            <div class="bg-sky-50/60 p-3 rounded-2xl border border-sky-200/80 space-y-2.5">
+                                <div class="text-xs font-bold text-sky-900 flex items-center gap-1.5">
+                                    <i class="fas fa-address-book text-sky-600"></i> ព័ត៌មានអាណាព្យាបាល និងទំនាក់ទំនង
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">ឈ្មោះអាណាព្យាបាល <span class="text-red-500">*</span></label>
+                                    <input type="text" id="s-guardian" required placeholder="ឧ. ជា សុខា" class="w-full px-3.5 py-2 border border-slate-300 rounded-full focus:ring-2 focus:ring-sky-500 outline-none bg-white text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">លេខទូរសព្ទ <span class="text-red-500">*</span></label>
+                                    <input type="tel" id="s-phone" required placeholder="ឧ. 012 345 678" class="w-full px-3.5 py-2 border border-slate-300 rounded-full focus:ring-2 focus:ring-sky-500 outline-none bg-white text-sm">
+                                </div>
+                            </div>
+
+                            <!-- កាលបរិច្ឆេទចូលរៀន + ថ្ងៃត្រូវបង់ប្រាក់ (+10ថ្ងៃ) + ថ្ងៃផុតកំណត់ (+30ថ្ងៃ) + ប្រាក់ពិន័យ -->
+                            <div class="bg-indigo-50/60 p-3.5 rounded-2xl border border-indigo-200/80 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <label class="block text-xs font-bold text-indigo-950">
+                                        <i class="fas fa-calendar-check text-indigo-600 mr-1"></i> កាលបរិច្ឆេទចូលរៀន <span class="text-red-500">*</span>
+                                    </label>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">ពិន័យ ២,០០០៛/ថ្ងៃ</span>
+                                </div>
+                                <input type="date" id="s-enroll-date" required onchange="updatePaymentDatesAndFine()" class="w-full px-3.5 py-2 border border-indigo-300 rounded-full focus:ring-2 focus:ring-indigo-500 outline-none bg-white text-xs font-semibold">
+
+                                <div class="grid grid-cols-2 gap-2 pt-0.5">
+                                    <div class="bg-white/90 p-2.5 rounded-2xl border border-indigo-100">
+                                        <div class="text-[10px] font-bold text-slate-500">ត្រូវបង់ប្រាក់ (+១០ថ្ងៃ)</div>
+                                        <div id="s-due-date-preview" class="text-xs font-extrabold text-indigo-700 mt-0.5">-</div>
+                                    </div>
+                                    <div class="bg-white/90 p-2.5 rounded-2xl border border-indigo-100">
+                                        <div class="text-[10px] font-bold text-slate-500">ផុតកំណត់ (+៣០ថ្ងៃ)</div>
+                                        <div id="s-expiry-date-preview" class="text-xs font-extrabold text-amber-700 mt-0.5">-</div>
+                                    </div>
+                                </div>
+
+                                <div id="s-fine-box" class="bg-rose-50/90 px-3.5 py-2.5 rounded-2xl border border-rose-200 flex items-center justify-between">
+                                    <div>
+                                        <div class="text-[11px] font-bold text-rose-800">ប្រាក់ពិន័យ (លើស១០ថ្ងៃ ដល់ផុតកំណត់)</div>
+                                        <div id="s-late-days-text" class="text-[10px] font-semibold text-rose-600">យឺត ០ ថ្ងៃ (២,០០០៛/ថ្ងៃ)</div>
+                                    </div>
+                                    <span id="s-fine-preview" class="text-sm font-extrabold text-rose-700">0 ៛</span>
+                                </div>
+                            </div>
+
                             <div class="bg-slate-50/90 p-3 rounded-2xl border border-slate-200 space-y-2">
                                 <label class="block text-xs font-bold text-slate-800">
                                     <i class="fas fa-money-check-alt text-emerald-600 mr-1"></i> ស្ថានភាពបង់ប្រាក់សិក្សា
                                 </label>
-                                <select id="s-payment-status" onchange="toggleCustomInput('s-payment-status', 's-payment-custom-wrap')" class="w-full px-3.5 py-2 border border-slate-300 rounded-full focus:ring-2 focus:ring-primary-500 outline-none bg-white text-xs font-semibold">
+                                <select id="s-payment-status" onchange="toggleCustomInput('s-payment-status', 's-payment-custom-wrap'); updatePaymentDatesAndFine();" class="w-full px-3.5 py-2 border border-slate-300 rounded-full focus:ring-2 focus:ring-primary-500 outline-none bg-white text-xs font-semibold">
                                     <option value="សិស្សបង់ប្រាក់រួច">សិស្សបង់ប្រាក់រួច</option>
-                                    <option value="សិស្សមិនទាន់បង់ប្រាក់">សិស្សមិនទាន់បង់ប្រាក់</option>
+                                    <option value="សិស្សមិនទាន់បង់ប្រាក់" selected>សិស្សមិនទាន់បង់ប្រាក់</option>
                                     <option value="Customise">Customise</option>
                                 </select>
                                 <div id="s-payment-custom-wrap" class="hidden bg-amber-50/80 p-2.5 rounded-2xl border border-amber-200">
@@ -691,14 +752,15 @@
                         </form>
                     </div>
 
+                    <!-- TABLE: បញ្ជីឈ្មោះសិស្ស និងតម្លៃសិក្សា -->
                     <div class="lg:col-span-8 model-card p-5">
                         <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3.5 pb-2.5 border-b border-slate-100">
                             <div>
                                 <h2 class="text-base font-bold text-navy">បញ្ជីឈ្មោះសិស្ស និងតម្លៃសិក្សា</h2>
-                                <p class="text-[11px] text-slate-500">បង្ហាញតាមថ្នាក់ (៧A–១២D & Customise) និងស្ថានភាពបង់ប្រាក់</p>
+                                <p class="text-[11px] text-slate-500">បង្ហាញព័ត៌មានសិស្សមកពីសាលា អាណាព្យាបាល ថ្ងៃចូលរៀន ថ្ងៃបង់ប្រាក់ (+១០ថ្ងៃ) ថ្ងៃផុតកំណត់ (+៣០ថ្ងៃ) និងប្រាក់ពិន័យ</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-1.5 no-print">
-                                <input type="text" id="m1-search" oninput="renderMenu1()" placeholder="ស្វែងរកឈ្មោះសិស្ស..." class="px-3.5 py-1.5 text-xs border border-slate-300 rounded-full outline-none focus:ring-2 focus:ring-primary-500">
+                                <input type="text" id="m1-search" oninput="renderMenu1()" placeholder="ស្វែងរកសិស្ស / សាលា / អាណាព្យាបាល..." class="px-3.5 py-1.5 text-xs border border-slate-300 rounded-full outline-none focus:ring-2 focus:ring-primary-500">
                                 <select id="m1-filter-payment" onchange="renderMenu1()" class="px-3 py-1.5 text-xs border border-slate-300 rounded-full outline-none bg-white font-semibold">
                                     <option value="ALL">ស្ថានភាពបង់ប្រាក់ (ទាំងអស់)</option>
                                     <option value="សិស្សបង់ប្រាក់រួច">សិស្សបង់ប្រាក់រួច</option>
@@ -717,12 +779,16 @@
                                         <th class="p-2.5 font-bold">ឈ្មោះសិស្ស</th>
                                         <th class="p-2.5 font-bold">ភេទ</th>
                                         <th class="p-2.5 font-bold">ថ្នាក់</th>
-                                        <th class="p-2.5 font-bold">ស្ថានភាពបង់ប្រាក់</th>
+                                        <th class="p-2.5 font-bold">សិស្សមកពីសាលា</th>
+                                        <th class="p-2.5 font-bold">អាណាព្យាបាល</th>
+                                        <th class="p-2.5 font-bold">លេខទូរសព្ទ</th>
+                                        <th class="p-2.5 font-bold">ចូលរៀន</th>
+                                        <th class="p-2.5 font-bold">ត្រូវបង់ (+១០ថ្ងៃ)</th>
+                                        <th class="p-2.5 font-bold">ផុតកំណត់ (+៣០ថ្ងៃ)</th>
+                                        <th class="p-2.5 font-bold text-right">ប្រាក់ពិន័យ</th>
+                                        <th class="p-2.5 font-bold">ស្ថានភាព</th>
                                         <th class="p-2.5 font-bold">មុខវិជ្ជា</th>
-                                        <th class="p-2.5 font-bold">កញ្ចប់</th>
-                                        <th class="p-2.5 font-bold text-right">តម្លៃដើម</th>
-                                        <th class="p-2.5 font-bold text-right">បញ្ចុះ</th>
-                                        <th class="p-2.5 font-bold text-right">ត្រូវបង់</th>
+                                        <th class="p-2.5 font-bold text-right">ត្រូវបង់ ($)</th>
                                         <th class="p-2.5 font-bold text-center no-print">សកម្មភាព</th>
                                     </tr>
                                 </thead>
@@ -953,7 +1019,6 @@
                                     <th class="py-2 px-2 sticky left-0 bg-navy">#</th>
                                     <th class="py-2 px-2 sticky left-8 bg-navy">ឈ្មោះសិស្ស</th>
                                     <th class="py-2 px-2">ថ្នាក់</th>
-                                    <!-- ឆមាសទី១: តុលា - មីនា -->
                                     <th class="py-2 px-1.5 text-center whitespace-nowrap">ខែតុលា</th>
                                     <th class="py-2 px-1.5 text-center whitespace-nowrap">ខែវិច្ឆិកា</th>
                                     <th class="py-2 px-1.5 text-center whitespace-nowrap">ខែធ្នូ</th>
@@ -961,7 +1026,6 @@
                                     <th class="py-2 px-1.5 text-center whitespace-nowrap">ខែកុម្ភៈ</th>
                                     <th class="py-2 px-1.5 text-center whitespace-nowrap">ខែមីនា</th>
                                     <th class="py-2 px-2 text-center bg-amber-600 whitespace-nowrap">មធ្យមឆ១</th>
-                                    <!-- ឆមាសទី២: មេសា - កញ្ញា -->
                                     <th class="py-2 px-1.5 text-center whitespace-nowrap">ខែមេសា</th>
                                     <th class="py-2 px-1.5 text-center whitespace-nowrap">ខែឧសភា</th>
                                     <th class="py-2 px-1.5 text-center whitespace-nowrap">ខែមិថុនា</th>
@@ -978,7 +1042,6 @@
                     </div>
                 </div>
 
-                <!-- Subject Scores & Grade Legend -->
                 <div class="model-card p-5 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2.5 pb-2.5 border-b border-slate-100">
                         <div>
@@ -1133,7 +1196,6 @@
             { name: 'ភាសាអង់គ្លេស', maxScore: 100 }
         ];
 
-        // ឆមាសទី១៖ ខែតុលា - ខែមីនា
         const MONTHS_SEM1 = [
             { key: 'M10', label: 'ខែតុលា' },
             { key: 'M11', label: 'ខែវិច្ឆិកា' },
@@ -1143,7 +1205,6 @@
             { key: 'M03', label: 'ខែមីនា' }
         ];
 
-        // ឆមាសទី២៖ ខែមេសា - ខែកញ្ញា
         const MONTHS_SEM2 = [
             { key: 'M04', label: 'ខែមេសា' },
             { key: 'M05', label: 'ខែឧសភា' },
@@ -1152,6 +1213,11 @@
             { key: 'M08', label: 'ខែសីហា' },
             { key: 'M09', label: 'ខែកញ្ញា' }
         ];
+
+        const FINE_RATE_KHR_PER_DAY = 2000;
+        const DUE_DAYS_AFTER_ENROLL = 10;
+        const EXPIRY_DAYS_AFTER_ENROLL = 30;
+        const MAX_FINE_DAYS = EXPIRY_DAYS_AFTER_ENROLL - DUE_DAYS_AFTER_ENROLL; // 20 days
 
         const STORAGE_KEY = 'OMIGA_SCHOOL_3FORMS_V4';
 
@@ -1177,6 +1243,87 @@
                 renderGradeDropdownBar();
             }
         });
+
+        function getTodayStr() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function addDaysToDateStr(dateStr, daysToAdd) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-').map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return '';
+            const dt = new Date(parts[0], parts[1] - 1, parts[2] + Number(daysToAdd));
+            const y = dt.getFullYear();
+            const m = String(dt.getMonth() + 1).padStart(2, '0');
+            const d = String(dt.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseLocalDate(dateStr) {
+            if (!dateStr) return null;
+            const parts = dateStr.split('-').map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return null;
+            return new Date(parts[0], parts[1] - 1, parts[2]);
+        }
+
+        /**
+         * គណនាកាលបរិច្ឆេទត្រូវបង់ (+10ថ្ងៃ) ថ្ងៃផុតកំណត់ (+30ថ្ងៃ) និងប្រាក់ពិន័យ (២០០០៛/ថ្ងៃ)
+         * បើបង់លើសពី ១០ ថ្ងៃបន្ទាប់ពីចូលរៀន រហូតដល់ថ្ងៃផុតកំណត់ (៣០ថ្ងៃ) ត្រូវពិន័យ ២,០០០៛ ក្នុង ១ ថ្ងៃ
+         */
+        function computeEnrollmentBilling(enrollDateStr, paymentStatus = 'សិស្សមិនទាន់បង់ប្រាក់', referenceDateStr = null) {
+            const enrollDate = enrollDateStr || getTodayStr();
+            const dueDate = addDaysToDateStr(enrollDate, DUE_DAYS_AFTER_ENROLL);
+            const expiryDate = addDaysToDateStr(enrollDate, EXPIRY_DAYS_AFTER_ENROLL);
+
+            const dueDt = parseLocalDate(dueDate);
+            const refDt = parseLocalDate(referenceDateStr || getTodayStr());
+
+            let lateDays = 0;
+            if (dueDt && refDt) {
+                const diffDays = Math.floor((refDt - dueDt) / (1000 * 60 * 60 * 24));
+                if (diffDays > 0) {
+                    lateDays = Math.min(diffDays, MAX_FINE_DAYS);
+                }
+            }
+
+            const fineKhr = lateDays * FINE_RATE_KHR_PER_DAY;
+            return {
+                enrollDate,
+                dueDate,
+                expiryDate,
+                lateDays,
+                fineKhr
+            };
+        }
+
+        function formatKhr(amount) {
+            return `${Number(amount || 0).toLocaleString('en-US')} ៛`;
+        }
+
+        function updatePaymentDatesAndFine() {
+            const enrollDate = document.getElementById('s-enroll-date')?.value || getTodayStr();
+            const paymentStatus = document.getElementById('s-payment-status')?.value || 'សិស្សមិនទាន់បង់ប្រាក់';
+            const editId = document.getElementById('s-edit-id')?.value;
+            const existingStu = editId ? appState.students.find(s => s.id === editId) : null;
+
+            const info = computeEnrollmentBilling(enrollDate, paymentStatus);
+            document.getElementById('s-due-date-preview').textContent = info.dueDate || '-';
+            document.getElementById('s-expiry-date-preview').textContent = info.expiryDate || '-';
+
+            let displayFine = info.fineKhr;
+            let displayLateDays = info.lateDays;
+            if (existingStu && existingStu.enrollDate === enrollDate && paymentStatus === 'សិស្សបង់ប្រាក់រួច' && typeof existingStu.fineKhr === 'number') {
+                displayFine = existingStu.fineKhr;
+                displayLateDays = existingStu.lateDays || 0;
+            }
+
+            document.getElementById('s-late-days-text').textContent = `យឺត ${displayLateDays} ថ្ងៃ (អតិបរមា ${MAX_FINE_DAYS} ថ្ងៃ • ${FINE_RATE_KHR_PER_DAY.toLocaleString('en-US')}៛/ថ្ងៃ)`;
+            document.getElementById('s-fine-preview').textContent = formatKhr(displayFine);
+        }
 
         function showForm(formNumber) {
             appState.activeForm = formNumber;
@@ -1235,7 +1382,7 @@
         }
 
         function updateForm2DashboardStats() {
-            const dashDate = document.getElementById('dash-date')?.value || new Date().toISOString().split('T')[0];
+            const dashDate = document.getElementById('dash-date')?.value || getTodayStr();
             const stuDayMap = appState.studentAttendance[dashDate] || {};
             const teaDayMap = appState.teacherAttendance[dashDate] || {};
 
@@ -1410,10 +1557,11 @@
         }
 
         function initAppUI() {
-            const today = new Date().toISOString().split('T')[0];
+            const today = getTodayStr();
             if (!document.getElementById('dash-date').value) document.getElementById('dash-date').value = today;
             if (!document.getElementById('m3-date').value) document.getElementById('m3-date').value = today;
             if (!document.getElementById('m4-date').value) document.getElementById('m4-date').value = today;
+            if (!document.getElementById('s-enroll-date').value) document.getElementById('s-enroll-date').value = today;
 
             renderGradeDropdownBar();
             populateClassSelects();
@@ -1421,6 +1569,7 @@
             setSemester(appState.activeSemester || 1, false);
             switchMenu(appState.activeMenu || 1, false);
             updateStudentFeePreview();
+            updatePaymentDatesAndFine();
         }
 
         function setSemester(sem, shouldSave = true) {
@@ -1479,9 +1628,6 @@
             else if (m === 7) renderMenu7();
         }
 
-        // =====================================================================
-        // GRADE DROPDOWN BUTTONS (ROUNDED PILL STYLE)
-        // =====================================================================
         function toggleGradeDropdown(grade, event) {
             if (event) event.stopPropagation();
             appState.openGradeDropdown = (appState.openGradeDropdown === grade) ? null : grade;
@@ -1750,9 +1896,15 @@
             const name = document.getElementById('s-name').value.trim();
             const gender = document.getElementById('s-gender').value;
             const className = resolveClassValue('s-class', 's-class-custom');
+            const fromSchool = document.getElementById('s-from-school').value.trim();
+            const guardianName = document.getElementById('s-guardian').value.trim();
+            const phone = document.getElementById('s-phone').value.trim();
+            const enrollDate = document.getElementById('s-enroll-date').value || getTodayStr();
             const paymentStatus = resolveCustomStatus('s-payment-status', 's-payment-custom', 'សិស្សមិនទាន់បង់ប្រាក់');
             const subjects = getSelectedSubjectsFromForm();
             const { pkg, gross, discount, net } = updateStudentFeePreview();
+
+            const billing = computeEnrollmentBilling(enrollDate, paymentStatus);
 
             let packageLabel = pkg === '2sub' ? 'រៀន២មុខវិជ្ជា (បង់ 30$)'
                 : pkg === '3sub' ? 'រៀន៣មុខវិជ្ជា (បង់ 45$)'
@@ -1762,12 +1914,32 @@
             if (editId) {
                 const idx = appState.students.findIndex(s => s.id === editId);
                 if (idx !== -1) {
-                    appState.students[idx] = { ...appState.students[idx], name, gender, className, paymentStatus, subjects, packageType: pkg, packageLabel, grossFee: gross, discount, netFee: net };
+                    const prev = appState.students[idx];
+                    const keepOldFine = prev.enrollDate === enrollDate && paymentStatus === 'សិស្សបង់ប្រាក់រួច' && typeof prev.fineKhr === 'number';
+                    appState.students[idx] = {
+                        ...prev,
+                        name, gender, className, fromSchool,
+                        guardianName, phone,
+                        enrollDate: billing.enrollDate,
+                        dueDate: billing.dueDate,
+                        expiryDate: billing.expiryDate,
+                        lateDays: keepOldFine ? prev.lateDays : billing.lateDays,
+                        fineKhr: keepOldFine ? prev.fineKhr : billing.fineKhr,
+                        paymentStatus, subjects,
+                        packageType: pkg, packageLabel, grossFee: gross, discount, netFee: net
+                    };
                     showToastMessage('បានកែសម្រួលព័ត៌មានសិស្ស!', 'success');
                 }
             } else {
                 appState.students.push({
-                    id: 'stu-' + Date.now(), name, gender, className, paymentStatus, subjects,
+                    id: 'stu-' + Date.now(), name, gender, className, fromSchool,
+                    guardianName, phone,
+                    enrollDate: billing.enrollDate,
+                    dueDate: billing.dueDate,
+                    expiryDate: billing.expiryDate,
+                    lateDays: billing.lateDays,
+                    fineKhr: billing.fineKhr,
+                    paymentStatus, subjects,
                     packageType: pkg, packageLabel, grossFee: gross, discount, netFee: net, scores: {}, subjectScores: {}
                 });
                 showToastMessage('បានបន្ថែមសិស្សថ្មីជោគជ័យ!', 'success');
@@ -1783,6 +1955,10 @@
             document.getElementById('s-edit-id').value = stu.id;
             document.getElementById('s-name').value = stu.name;
             document.getElementById('s-gender').value = stu.gender;
+            document.getElementById('s-from-school').value = stu.fromSchool || '';
+            document.getElementById('s-guardian').value = stu.guardianName || '';
+            document.getElementById('s-phone').value = stu.phone || '';
+            document.getElementById('s-enroll-date').value = stu.enrollDate || getTodayStr();
 
             const sClass = document.getElementById('s-class');
             if ([...sClass.options].some(o => o.value === stu.className)) {
@@ -1811,6 +1987,8 @@
             const radio = document.querySelector(`input[name="s-package"][value="${stu.packageType || '1sub'}"]`);
             if (radio) radio.checked = true;
             updateStudentFeePreview();
+            updatePaymentDatesAndFine();
+
             document.getElementById('m1-form-title').textContent = 'កែសម្រួលព័ត៌មានសិស្ស';
             document.getElementById('m1-submit-text').textContent = 'រក្សាទុកការកែប្រែ';
             document.getElementById('m1-cancel-edit').classList.remove('hidden');
@@ -1821,8 +1999,10 @@
             document.getElementById('student-form').reset();
             document.getElementById('s-class-custom-wrap').classList.add('hidden');
             document.getElementById('s-payment-custom-wrap').classList.add('hidden');
+            document.getElementById('s-enroll-date').value = getTodayStr();
             renderSubjectCheckboxes();
             updateStudentFeePreview();
+            updatePaymentDatesAndFine();
             document.getElementById('m1-form-title').textContent = 'បញ្ចូលព័ត៌មានសិស្ស និងតម្លៃសិក្សា';
             document.getElementById('m1-submit-text').textContent = 'រក្សាទុកឈ្មោះសិស្ស';
             document.getElementById('m1-cancel-edit').classList.add('hidden');
@@ -1855,10 +2035,20 @@
             const name = document.getElementById('qs-name').value.trim();
             const gender = document.getElementById('qs-gender').value;
             const className = resolveClassValue('qs-class', 'qs-class-custom');
+            const fromSchool = (document.getElementById('qs-from-school')?.value || '').trim();
             if (!name) return;
 
+            const enrollDate = getTodayStr();
+            const billing = computeEnrollmentBilling(enrollDate, 'សិស្សមិនទាន់បង់ប្រាក់');
+
             appState.students.push({
-                id: 'stu-' + Date.now(), name, gender, className,
+                id: 'stu-' + Date.now(), name, gender, className, fromSchool,
+                guardianName: '', phone: '',
+                enrollDate: billing.enrollDate,
+                dueDate: billing.dueDate,
+                expiryDate: billing.expiryDate,
+                lateDays: billing.lateDays,
+                fineKhr: billing.fineKhr,
                 paymentStatus: 'សិស្សមិនទាន់បង់ប្រាក់',
                 subjects: [appState.subjects[0]?.name || 'គណិតវិទ្យា'],
                 packageType: '1sub', packageLabel: 'រៀន១មុខវិជ្ជា (បង់ 15$)',
@@ -1878,6 +2068,15 @@
             return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">${st}</span>`;
         }
 
+        function getStudentLiveFine(s) {
+            const enrollDate = s.enrollDate || getTodayStr();
+            const billing = computeEnrollmentBilling(enrollDate, s.paymentStatus);
+            if (s.paymentStatus === 'សិស្សបង់ប្រាក់រួច' && typeof s.fineKhr === 'number') {
+                return { fineKhr: s.fineKhr, lateDays: s.lateDays || 0, dueDate: billing.dueDate, expiryDate: billing.expiryDate, enrollDate };
+            }
+            return { fineKhr: billing.fineKhr, lateDays: billing.lateDays, dueDate: billing.dueDate, expiryDate: billing.expiryDate, enrollDate };
+        }
+
         function renderMenu1() {
             const filterClass = document.getElementById('m1-filter-class').value;
             const filterPay = document.getElementById('m1-filter-payment').value;
@@ -1889,39 +2088,57 @@
                 const st = s.paymentStatus || 'សិស្សមិនទាន់បង់ប្រាក់';
                 const isStdPay = st === 'សិស្សបង់ប្រាក់រួច' || st === 'សិស្សមិនទាន់បង់ប្រាក់';
                 const matchPay = filterPay === 'ALL' || (filterPay === 'CUSTOM' && !isStdPay) || st === filterPay;
-                const matchSearch = !search || s.name.toLowerCase().includes(search);
+                const matchSearch = !search
+                    || (s.name || '').toLowerCase().includes(search)
+                    || (s.fromSchool || '').toLowerCase().includes(search)
+                    || (s.guardianName || '').toLowerCase().includes(search)
+                    || (s.phone || '').toLowerCase().includes(search);
                 return matchSelectClass && matchGradeBar && matchPay && matchSearch;
             });
+
+            const totalFineKhr = filtered.reduce((acc, s) => acc + getStudentLiveFine(s).fineKhr, 0);
 
             document.getElementById('m1-stat-total').textContent = `${filtered.length} នាក់`;
             document.getElementById('m1-stat-gross').textContent = `$${filtered.reduce((a, s) => a + (Number(s.grossFee) || 0), 0).toFixed(2)}`;
             document.getElementById('m1-stat-discount').textContent = `$${filtered.reduce((a, s) => a + (Number(s.discount) || 0), 0).toFixed(2)}`;
             document.getElementById('m1-stat-net').textContent = `$${filtered.reduce((a, s) => a + (Number(s.netFee) || 0), 0).toFixed(2)}`;
+            document.getElementById('m1-stat-fine').textContent = formatKhr(totalFineKhr);
 
             const tbody = document.getElementById('m1-table-body');
             if (!filtered.length) {
-                tbody.innerHTML = `<tr><td colspan="11" class="py-8 text-center text-slate-400">មិនមានទិន្នន័យសិស្សទេ</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="15" class="py-8 text-center text-slate-400">មិនមានទិន្នន័យសិស្សទេ</td></tr>`;
                 return;
             }
 
-            tbody.innerHTML = filtered.map((s, idx) => `
-                <tr class="hover:bg-slate-50">
-                    <td class="py-2.5 px-2.5 font-semibold text-slate-500">${idx + 1}</td>
-                    <td class="py-2.5 px-2.5 font-bold text-slate-800">${s.name}</td>
-                    <td class="py-2.5 px-2.5">${s.gender}</td>
-                    <td class="py-2.5 px-2.5"><span class="px-2 py-0.5 rounded-full bg-navy-light text-navy font-bold text-[11px]">${s.className}</span></td>
-                    <td class="py-2.5 px-2.5 whitespace-nowrap">${getPaymentBadge(s.paymentStatus)}</td>
-                    <td class="py-2.5 px-2.5 max-w-[200px]">${(s.subjects || []).map(sub => `<span class="inline-block px-2 py-0.5 text-[10px] font-semibold rounded-full bg-blue-50 text-blue-700 border border-blue-100 mr-1 mb-0.5">${sub}</span>`).join('')}</td>
-                    <td class="py-2.5 px-2.5 text-[11px]">${s.packageLabel}</td>
-                    <td class="py-2.5 px-2.5 text-right">$${Number(s.grossFee || 0).toFixed(2)}</td>
-                    <td class="py-2.5 px-2.5 text-right text-amber-600">-$${Number(s.discount || 0).toFixed(2)}</td>
-                    <td class="py-2.5 px-2.5 text-right font-extrabold text-emerald-700">$${Number(s.netFee || 0).toFixed(2)}</td>
-                    <td class="py-2.5 px-2.5 text-center whitespace-nowrap no-print">
-                        <button type="button" onclick="editStudent('${s.id}')" class="text-primary-600 hover:text-primary-800 p-1.5"><i class="fas fa-edit"></i></button>
-                        <button type="button" onclick="deleteStudent('${s.id}')" class="text-rose-600 hover:text-rose-800 p-1.5"><i class="fas fa-trash"></i></button>
-                    </td>
-                </tr>
-            `).join('');
+            tbody.innerHTML = filtered.map((s, idx) => {
+                const fInfo = getStudentLiveFine(s);
+                const fineBadge = fInfo.fineKhr > 0
+                    ? `<div class="font-extrabold text-rose-700">${formatKhr(fInfo.fineKhr)}</div><div class="text-[10px] text-rose-500">យឺត ${fInfo.lateDays} ថ្ងៃ</div>`
+                    : `<span class="text-slate-400 font-semibold">0 ៛</span>`;
+
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-2.5 px-2.5 font-semibold text-slate-500">${idx + 1}</td>
+                        <td class="py-2.5 px-2.5 font-bold text-slate-800 whitespace-nowrap">${s.name}</td>
+                        <td class="py-2.5 px-2.5 whitespace-nowrap">${s.gender}</td>
+                        <td class="py-2.5 px-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-navy-light text-navy font-bold text-[11px]">${s.className}</span></td>
+                        <td class="py-2.5 px-2.5 whitespace-nowrap font-medium text-indigo-800">${s.fromSchool || '<span class="text-slate-400">-</span>'}</td>
+                        <td class="py-2.5 px-2.5 whitespace-nowrap font-medium text-slate-700">${s.guardianName || '<span class="text-slate-400">-</span>'}</td>
+                        <td class="py-2.5 px-2.5 whitespace-nowrap text-slate-700">${s.phone || '<span class="text-slate-400">-</span>'}</td>
+                        <td class="py-2.5 px-2.5 whitespace-nowrap text-[11px] font-semibold text-slate-700">${fInfo.enrollDate}</td>
+                        <td class="py-2.5 px-2.5 whitespace-nowrap text-[11px] font-bold text-indigo-700">${fInfo.dueDate}</td>
+                        <td class="py-2.5 px-2.5 whitespace-nowrap text-[11px] font-bold text-amber-700">${fInfo.expiryDate}</td>
+                        <td class="py-2.5 px-2.5 text-right whitespace-nowrap">${fineBadge}</td>
+                        <td class="py-2.5 px-2.5 whitespace-nowrap">${getPaymentBadge(s.paymentStatus)}</td>
+                        <td class="py-2.5 px-2.5 max-w-[180px]">${(s.subjects || []).map(sub => `<span class="inline-block px-2 py-0.5 text-[10px] font-semibold rounded-full bg-blue-50 text-blue-700 border border-blue-100 mr-1 mb-0.5">${sub}</span>`).join('')}</td>
+                        <td class="py-2.5 px-2.5 text-right font-extrabold text-emerald-700 whitespace-nowrap">$${Number(s.netFee || 0).toFixed(2)}</td>
+                        <td class="py-2.5 px-2.5 text-center whitespace-nowrap no-print">
+                            <button type="button" onclick="editStudent('${s.id}')" class="text-primary-600 hover:text-primary-800 p-1.5"><i class="fas fa-edit"></i></button>
+                            <button type="button" onclick="deleteStudent('${s.id}')" class="text-rose-600 hover:text-rose-800 p-1.5"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
         }
 
         function handleSaveTeacher(e) {
@@ -2361,10 +2578,24 @@
                             const className = String(r['ថ្នាក់'] || r['Class'] || '7A').trim();
                             if (!appState.classes.includes(className)) appState.classes.push(className);
                             const netFee = Number(r['ត្រូវបង់សរុប'] || r['Fee'] || 15);
+                            const enrollDate = String(r['កាលបរិច្ឆេទចូលរៀន'] || r['EnrollDate'] || getTodayStr()).trim();
+                            const paymentStatus = r['ស្ថានភាពបង់ប្រាក់'] || 'សិស្សមិនទាន់បង់ប្រាក់';
+                            const billing = computeEnrollmentBilling(enrollDate, paymentStatus);
+
                             appState.students.push({
-                                id: 'stu-' + Date.now() + '-' + added, name: String(name).trim(),
-                                gender: r['ភេទ'] || r['Gender'] || 'ប្រុស', className,
-                                paymentStatus: r['ស្ថានភាពបង់ប្រាក់'] || 'សិស្សមិនទាន់បង់ប្រាក់',
+                                id: 'stu-' + Date.now() + '-' + added,
+                                name: String(name).trim(),
+                                gender: r['ភេទ'] || r['Gender'] || 'ប្រុស',
+                                className,
+                                fromSchool: String(r['សិស្សមកពីសាលា'] || r['FromSchool'] || r['School'] || '').trim(),
+                                guardianName: String(r['ឈ្មោះអាណាព្យាបាល'] || r['Guardian'] || '').trim(),
+                                phone: String(r['លេខទូរសព្ទ'] || r['Phone'] || '').trim(),
+                                enrollDate: billing.enrollDate,
+                                dueDate: billing.dueDate,
+                                expiryDate: billing.expiryDate,
+                                lateDays: billing.lateDays,
+                                fineKhr: billing.fineKhr,
+                                paymentStatus,
                                 subjects: [appState.subjects[0]?.name || 'គណិតវិទ្យា'],
                                 packageType: 'custom', packageLabel: 'Import Excel',
                                 grossFee: netFee, discount: 0, netFee, scores: {}, subjectScores: {}
@@ -2387,11 +2618,28 @@
         }
 
         function exportCurrentMenuToExcel() {
-            const rows = appState.students.map((s, i) => ({
-                'ល.រ': i + 1, 'ឈ្មោះសិស្ស': s.name, 'ភេទ': s.gender, 'ថ្នាក់': s.className,
-                'ស្ថានភាពបង់ប្រាក់': s.paymentStatus || 'សិស្សមិនទាន់បង់ប្រាក់',
-                'មុខវិជ្ជា': (s.subjects || []).join(', '), 'តម្លៃដើម': s.grossFee, 'បញ្ចុះតម្លៃ': s.discount, 'ត្រូវបង់សរុប': s.netFee
-            }));
+            const rows = appState.students.map((s, i) => {
+                const fInfo = getStudentLiveFine(s);
+                return {
+                    'ល.រ': i + 1,
+                    'ឈ្មោះសិស្ស': s.name,
+                    'ភេទ': s.gender,
+                    'ថ្នាក់': s.className,
+                    'សិស្សមកពីសាលា': s.fromSchool || '',
+                    'ឈ្មោះអាណាព្យាបាល': s.guardianName || '',
+                    'លេខទូរសព្ទ': s.phone || '',
+                    'កាលបរិច្ឆេទចូលរៀន': fInfo.enrollDate,
+                    'ថ្ងៃត្រូវបង់ប្រាក់ (+១០ថ្ងៃ)': fInfo.dueDate,
+                    'ថ្ងៃផុតកំណត់ (+៣០ថ្ងៃ)': fInfo.expiryDate,
+                    'ចំនួនថ្ងៃយឺត': fInfo.lateDays,
+                    'ប្រាក់ពិន័យ (៛)': fInfo.fineKhr,
+                    'ស្ថានភាពបង់ប្រាក់': s.paymentStatus || 'សិស្សមិនទាន់បង់ប្រាក់',
+                    'មុខវិជ្ជា': (s.subjects || []).join(', '),
+                    'តម្លៃដើម': s.grossFee,
+                    'បញ្ចុះតម្លៃ': s.discount,
+                    'ត្រូវបង់សរុប': s.netFee
+                };
+            });
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Students');
             XLSX.writeFile(wb, 'OMIGA_SCHOOL_Students.xlsx');
@@ -2400,11 +2648,26 @@
 
         function exportFullWorkbook() {
             const wb = XLSX.utils.book_new();
-            const stuRows = appState.students.map((s, i) => ({
-                'ល.រ': i + 1, 'ឈ្មោះសិស្ស': s.name, 'ភេទ': s.gender, 'ថ្នាក់': s.className,
-                'ស្ថានភាពបង់ប្រាក់': s.paymentStatus || 'សិស្សមិនទាន់បង់ប្រាក់',
-                'មុខវិជ្ជា': (s.subjects || []).join(', '), 'ត្រូវបង់សរុប': s.netFee
-            }));
+            const stuRows = appState.students.map((s, i) => {
+                const fInfo = getStudentLiveFine(s);
+                return {
+                    'ល.រ': i + 1,
+                    'ឈ្មោះសិស្ស': s.name,
+                    'ភេទ': s.gender,
+                    'ថ្នាក់': s.className,
+                    'សិស្សមកពីសាលា': s.fromSchool || '',
+                    'ឈ្មោះអាណាព្យាបាល': s.guardianName || '',
+                    'លេខទូរសព្ទ': s.phone || '',
+                    'កាលបរិច្ឆេទចូលរៀន': fInfo.enrollDate,
+                    'ថ្ងៃត្រូវបង់ប្រាក់ (+១០ថ្ងៃ)': fInfo.dueDate,
+                    'ថ្ងៃផុតកំណត់ (+៣០ថ្ងៃ)': fInfo.expiryDate,
+                    'ចំនួនថ្ងៃយឺត': fInfo.lateDays,
+                    'ប្រាក់ពិន័យ (៛)': fInfo.fineKhr,
+                    'ស្ថានភាពបង់ប្រាក់': s.paymentStatus || 'សិស្សមិនទាន់បង់ប្រាក់',
+                    'មុខវិជ្ជា': (s.subjects || []).join(', '),
+                    'ត្រូវបង់សរុប': s.netFee
+                };
+            });
             XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(stuRows), 'បញ្ជីសិស្ស');
 
             const tRows = appState.teachers.map((t, i) => ({
@@ -2452,7 +2715,11 @@
                 renderGradeDropdownBar();
                 populateClassSelects();
                 renderSubjectCheckboxes();
+                if (!document.getElementById('s-enroll-date').value) {
+                    document.getElementById('s-enroll-date').value = getTodayStr();
+                }
                 updateStudentFeePreview();
+                updatePaymentDatesAndFine();
                 showForm(1);
             }
         });
